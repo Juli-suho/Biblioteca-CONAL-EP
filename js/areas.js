@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    BIBLIOTECA CONALEP
    ÁREAS DEL CONOCIMIENTO
@@ -942,7 +942,7 @@ function createAcademicSupportTable(subjectName, careerId, semesterNumber, subje
         if (unit === "1.1") {
           projectLink = `
             <a class="subject-button"
-               href="proyectos-alumnos.html?actividad=Act.1&unidad=1.1">
+               href="proyectos-alumnos.html?actividad=Act.1&unidad=1.1&carrera=${careerId}">
               PROYECTOS →
             </a>
           `;
@@ -951,7 +951,7 @@ function createAcademicSupportTable(subjectName, careerId, semesterNumber, subje
         if (unit === "1.2") {
           reportLink = `
             <a class="subject-button"
-               href="reportes.html?actividad=Act.1&unidad=1.2">
+               href="reportes.html?actividad=Act.1&unidad=1.2&carrera=${careerId}">
               REPORTES →
             </a>
           `;
@@ -960,7 +960,7 @@ function createAcademicSupportTable(subjectName, careerId, semesterNumber, subje
         if (unit === "2.1") {
           projectLink = `
             <a class="subject-button"
-               href="proyectos-alumnos.html?actividad=Act.2&unidad=2.1">
+               href="proyectos-alumnos.html?actividad=Act.2&unidad=2.1&carrera=${careerId}">
               PROYECTOS →
             </a>
           `;
@@ -969,7 +969,24 @@ function createAcademicSupportTable(subjectName, careerId, semesterNumber, subje
         if (unit === "2.2") {
           reportLink = `
             <a class="subject-button"
-               href="reportes.html?actividad=Act.2&unidad=2.2">
+               href="reportes.html?actividad=Act.2&unidad=2.2&carrera=${careerId}">
+              REPORTES →
+            </a>
+          `;
+        }
+        if (unit === "3.1") {
+          projectLink = `
+            <a class="subject-button"
+               href="proyectos-alumnos.html?actividad=Act.3&unidad=3.1&carrera=${careerId}">
+              PROYECTOS →
+            </a>
+          `;
+        }
+
+        if (unit === "3.2") {
+          reportLink = `
+            <a class="subject-button"
+               href="reportes.html?actividad=Act.3&unidad=3.2&carrera=${careerId}">
               REPORTES →
             </a>
           `;
@@ -1365,3 +1382,5 @@ const initialCareer = initialParams.get("carrera");
 if (initialCareer && areasCareers[initialCareer]) {
   showCareer(initialCareer, false);
 }
+
+

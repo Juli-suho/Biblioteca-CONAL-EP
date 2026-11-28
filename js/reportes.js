@@ -62,6 +62,70 @@
         numero: 5,
         titulo: "Tema 5"
       }
+    ],
+"Act.3": [
+      {
+        numero: 1,
+        titulo: "Destino manifiesto y capitalismo",
+        archivo: "tema-1-reporte.docx"
+      },
+      {
+        numero: 2,
+        titulo: "Intervención armada y pérdida territorial",
+        archivo: "tema-2-reporte.docx"
+      },
+      {
+        numero: 3,
+        titulo: "Conservadores vs. liberales",
+        archivo: "tema-3-reporte.docx"
+      },
+      {
+        numero: 4,
+        titulo: "La Ley Lerdo",
+        archivo: "tema-4-reporte.docx"
+      },
+      {
+        numero: 5,
+        titulo: "Capitalismo",
+        archivo: "tema-5-reporte.docx"
+      },
+      {
+        numero: 6,
+        titulo: "Liberales feministas",
+        archivo: "tema-6-reporte.docx"
+      }
+    ],
+"Act.3": [
+      {
+        numero: 1,
+        titulo: "Destino manifiesto y capitalismo",
+        archivo: "tema-1-reporte.docx"
+      },
+      {
+        numero: 2,
+        titulo: "Intervención armada y pérdida territorial",
+        archivo: "tema-2-reporte.docx"
+      },
+      {
+        numero: 3,
+        titulo: "Conservadores vs. liberales",
+        archivo: "tema-3-reporte.docx"
+      },
+      {
+        numero: 4,
+        titulo: "La Ley Lerdo",
+        archivo: "tema-4-reporte.docx"
+      },
+      {
+        numero: 5,
+        titulo: "Capitalismo",
+        archivo: "tema-5-reporte.docx"
+      },
+      {
+        numero: 6,
+        titulo: "Liberales feministas",
+        archivo: "tema-6-reporte.docx"
+      }
     ]
 
   };
@@ -79,6 +143,11 @@
   ========================================== */
 
   function obtenerRutaReporte(tema) {
+
+    if (actividad === "Act.3") {
+      return `reportes/Act.3/${tema.archivo}`;
+    }
+
     return `reportes/${actividad}/tema-${tema.numero}-reporte.docx`;
   }
 
@@ -291,3 +360,5 @@
   );
 
 })();
+
+

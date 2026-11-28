@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 
@@ -66,16 +66,51 @@
 
       <a
         class="projects-back"
-        href="areas.html?carrera=inteligencia-artificial"
+        href="#"
       >
-        ← VOLVER A ÁREAS DEL CONOCIMIENTO
+        ← REGRESAR AL VOLUMEN
       </a>
 
     </div>
 
   </main>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
 
-  <script src="js/proyectos-alumnos.js"></script>
+      const botonRegreso = document.querySelector(".projects-back");
+      const parametros = new URLSearchParams(window.location.search);
+      const carrera = parametros.get("carrera");
+
+      if (!botonRegreso) return;
+
+      botonRegreso.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const mismaPagina =
+          document.referrer &&
+          new URL(document.referrer).origin === window.location.origin;
+
+        if (mismaPagina && window.history.length > 1) {
+          window.history.back();
+        } else {
+          let destino = "areas.html";
+
+          if (carrera) {
+            destino += "?carrera=" + encodeURIComponent(carrera);
+          }
+
+          window.location.href = destino;
+        }
+
+      });
+
+    });
+  </script>
+<script src="js/proyectos-alumnos.js"></script>
 
 </body>
 </html>
+
+

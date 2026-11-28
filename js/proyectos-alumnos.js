@@ -1,4 +1,4 @@
-
+﻿
 /* ==========================================
    PRESENTACIONES DE LOS ALUMNOS
    BIBLIOTECA DIGITAL CONALEP
@@ -71,6 +71,82 @@
         titulo: "Tema 5",
         descripcion: "Presentación correspondiente al tema cinco."
       }
+    ],
+"Act.3": [
+      {
+        numero: 1,
+        titulo: "Destino manifiesto y capitalismo",
+        descripcion: "Análisis del destino manifiesto y el desarrollo del capitalismo.",
+        archivo: "tema-1-presentacion.pptx"
+      },
+      {
+        numero: 2,
+        titulo: "Intervención armada y pérdida territorial",
+        descripcion: "Estudio de la intervención armada y la pérdida territorial de México.",
+        archivo: "tema-2-presentacion.pptx"
+      },
+      {
+        numero: 3,
+        titulo: "Conservadores vs. liberales",
+        descripcion: "Comparación de las ideas y propuestas de conservadores y liberales.",
+        archivo: "tema-3-presentacion.pptx"
+      },
+      {
+        numero: 4,
+        titulo: "La Ley Lerdo",
+        descripcion: "Análisis de la Ley Lerdo y sus transformaciones sociales y económicas.",
+        archivo: "tema-4-presentacion.pptx"
+      },
+      {
+        numero: 5,
+        titulo: "Capitalismo",
+        descripcion: "Estudio del capitalismo y su desarrollo histórico.",
+        archivo: "tema-5-presentacion.pptx"
+      },
+      {
+        numero: 6,
+        titulo: "Liberales feministas",
+        descripcion: "Reconocimiento de la participación y las ideas de las mujeres liberales.",
+        archivo: "tema-6-presentacion.pptx"
+      }
+    ],
+"Act.3": [
+      {
+        numero: 1,
+        titulo: "Destino manifiesto y capitalismo",
+        descripcion: "Análisis del destino manifiesto y el desarrollo del capitalismo.",
+        archivo: "tema-1-presentacion.pptx"
+      },
+      {
+        numero: 2,
+        titulo: "Intervención armada y pérdida territorial",
+        descripcion: "Estudio de la intervención armada y la pérdida territorial de México.",
+        archivo: "tema-2-presentacion.pptx"
+      },
+      {
+        numero: 3,
+        titulo: "Conservadores vs. liberales",
+        descripcion: "Comparación de las ideas y propuestas de conservadores y liberales.",
+        archivo: "tema-3-presentacion.pptx"
+      },
+      {
+        numero: 4,
+        titulo: "La Ley Lerdo",
+        descripcion: "Análisis de la Ley Lerdo y sus transformaciones sociales y económicas.",
+        archivo: "tema-4-presentacion.pptx"
+      },
+      {
+        numero: 5,
+        titulo: "Capitalismo",
+        descripcion: "Estudio del capitalismo y su desarrollo histórico.",
+        archivo: "tema-5-presentacion.pptx"
+      },
+      {
+        numero: 6,
+        titulo: "Liberales feministas",
+        descripcion: "Reconocimiento de la participación y las ideas de las mujeres liberales.",
+        archivo: "tema-6-presentacion.pptx"
+      }
     ]
 
   };
@@ -121,12 +197,15 @@
 
   function obtenerRutaPresentacion(tema) {
 
+    if (actividad === "Act.3") {
+      return `proyectos/Act.3/${tema.archivo}`;
+    }
+
     // Tema 1 de la Actividad 1
     if (actividad === "Act.1" && tema.numero === 1) {
       return "proyectos/unidad-1-1/tema-1-crisis-monarquia-espanola.pptx";
     }
 
-    // Temas restantes
     return `proyectos/${actividad}/tema-${tema.numero}-presentacion.pptx`;
   }
 
@@ -308,3 +387,5 @@
   );
 
 })();
+
+
