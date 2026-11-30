@@ -1,4 +1,4 @@
-﻿
+
 /* ==========================================
    PRESENTACIONES DE LOS ALUMNOS
    BIBLIOTECA DIGITAL CONALEP
@@ -22,31 +22,31 @@
         numero: 1,
         titulo: "La crisis de la monarquía española",
         descripcion: "La crisis de la monarquía española y su relación con el inicio de la insurgencia.",
-        portada: "recursos/portadas/tema-1-crisis-monarquia-espanola.png"
+        portada: "recursos/portadas/tema-1-crisis-monarquia-espanola.png",
       },
       {
         numero: 2,
         titulo: "La Ilustración y las revoluciones atlánticas",
         descripcion: "Antecedentes ideológicos de la Independencia de México.",
-        portada: "recursos/portadas/tema-2-ilustracion-revoluciones-atlanticas.png"
+        portada: "recursos/portadas/tema-2-ilustracion-revoluciones-atlanticas.png",
       },
       {
         numero: 3,
         titulo: "La desigualdad social y la exclusión política",
         descripcion: "Las diferencias sociales y políticas en la Nueva España.",
-        portada: "recursos/portadas/tema-3-desigualdad-social-nueva-espana.png"
+        portada: "recursos/portadas/tema-3-desigualdad-social-nueva-espana.png",
       },
       {
         numero: 4,
         titulo: "Las Reformas Borbónicas",
         descripcion: "Cambios políticos, económicos y fiscales.",
-        portada: "recursos/portadas/tema-4-reformas-borbonicas.png"
+        portada: "recursos/portadas/tema-4-reformas-borbonicas.png",
       },
       {
         numero: 5,
         titulo: "La conspiración de Querétaro",
         descripcion: "Antecedentes del inicio de la lucha insurgente.",
-        portada: "recursos/portadas/tema-5-conspiracion-queretaro.png"
+        portada: "recursos/portadas/tema-5-conspiracion-queretaro.png",
       }
     ],
 
@@ -54,21 +54,25 @@
       {
         numero: 2,
         titulo: "La Constitución de 1824",
+        portada: "recursos/portadas/01_La_Constitucion_de_1824.jpg",
         descripcion: "El primer ensayo federal de México."
       },
       {
         numero: 3,
         titulo: "Las Leyes de Reforma",
+        portada: "recursos/portadas/02_Las_Leyes_de_Reforma.jpg",
         descripcion: "Las transformaciones políticas y sociales del siglo XIX."
       },
       {
         numero: 4,
         titulo: "La Constitución de 1857",
+        portada: "recursos/portadas/03_La_Constitucion_de_1857.jpg",
         descripcion: "La organización constitucional de México."
       },
       {
         numero: 5,
-        titulo: "Tema 5",
+        titulo: "Liberalismo, ciudadanía y educación",
+        portada: "recursos/portadas/04_Liberalismo_ciudadania_y_educacion.jpg",
         descripcion: "Presentación correspondiente al tema cinco."
       }
     ],
@@ -76,74 +80,42 @@
       {
         numero: 1,
         titulo: "Destino manifiesto y capitalismo",
+        portada: "recursos/portadas/05_Destino_manifiesto_y_capitalismo.jpg",
         descripcion: "Análisis del destino manifiesto y el desarrollo del capitalismo.",
         archivo: "tema-1-presentacion.pptx"
       },
       {
         numero: 2,
         titulo: "Intervención armada y pérdida territorial",
+        portada: "recursos/portadas/06_Intervencion_armada_y_perdida_territorial.jpg",
         descripcion: "Estudio de la intervención armada y la pérdida territorial de México.",
         archivo: "tema-2-presentacion.pptx"
       },
       {
         numero: 3,
         titulo: "Conservadores vs. liberales",
+        portada: "recursos/portadas/07_Conservadores_vs_liberales.jpg",
         descripcion: "Comparación de las ideas y propuestas de conservadores y liberales.",
         archivo: "tema-3-presentacion.pptx"
       },
       {
         numero: 4,
         titulo: "La Ley Lerdo",
+        portada: "recursos/portadas/08_La_Ley_Lerdo.jpg",
         descripcion: "Análisis de la Ley Lerdo y sus transformaciones sociales y económicas.",
         archivo: "tema-4-presentacion.pptx"
       },
       {
         numero: 5,
         titulo: "Capitalismo",
+        portada: "recursos/portadas/09_Capitalismo.jpg",
         descripcion: "Estudio del capitalismo y su desarrollo histórico.",
         archivo: "tema-5-presentacion.pptx"
       },
       {
         numero: 6,
         titulo: "Liberales feministas",
-        descripcion: "Reconocimiento de la participación y las ideas de las mujeres liberales.",
-        archivo: "tema-6-presentacion.pptx"
-      }
-    ],
-"Act.3": [
-      {
-        numero: 1,
-        titulo: "Destino manifiesto y capitalismo",
-        descripcion: "Análisis del destino manifiesto y el desarrollo del capitalismo.",
-        archivo: "tema-1-presentacion.pptx"
-      },
-      {
-        numero: 2,
-        titulo: "Intervención armada y pérdida territorial",
-        descripcion: "Estudio de la intervención armada y la pérdida territorial de México.",
-        archivo: "tema-2-presentacion.pptx"
-      },
-      {
-        numero: 3,
-        titulo: "Conservadores vs. liberales",
-        descripcion: "Comparación de las ideas y propuestas de conservadores y liberales.",
-        archivo: "tema-3-presentacion.pptx"
-      },
-      {
-        numero: 4,
-        titulo: "La Ley Lerdo",
-        descripcion: "Análisis de la Ley Lerdo y sus transformaciones sociales y económicas.",
-        archivo: "tema-4-presentacion.pptx"
-      },
-      {
-        numero: 5,
-        titulo: "Capitalismo",
-        descripcion: "Estudio del capitalismo y su desarrollo histórico.",
-        archivo: "tema-5-presentacion.pptx"
-      },
-      {
-        numero: 6,
-        titulo: "Liberales feministas",
+        portada: "recursos/portadas/10_Liberales_feministas.jpg",
         descripcion: "Reconocimiento de la participación y las ideas de las mujeres liberales.",
         archivo: "tema-6-presentacion.pptx"
       }
@@ -387,5 +359,3 @@
   );
 
 })();
-
-

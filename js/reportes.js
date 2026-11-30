@@ -1,4 +1,4 @@
-﻿
+
 /* ==========================================
    REPORTES DE LOS ALUMNOS
    BIBLIOTECA DIGITAL CONALEP
@@ -21,27 +21,27 @@
       {
         numero: 1,
         titulo: "La crisis de la monarquía española",
-        portada: "recursos/portadas/tema-1-crisis-monarquia-espanola.png"
+        portada: "recursos/portadas/tema-1-crisis-monarquia-espanola.png",
       },
       {
         numero: 2,
         titulo: "La Ilustración y las revoluciones atlánticas",
-        portada: "recursos/portadas/tema-2-ilustracion-revoluciones-atlanticas.png"
+        portada: "recursos/portadas/tema-2-ilustracion-revoluciones-atlanticas.png",
       },
       {
         numero: 3,
         titulo: "La desigualdad social y la exclusión política",
-        portada: "recursos/portadas/tema-3-desigualdad-social-nueva-espana.png"
+        portada: "recursos/portadas/tema-3-desigualdad-social-nueva-espana.png",
       },
       {
         numero: 4,
         titulo: "Las Reformas Borbónicas",
-        portada: "recursos/portadas/tema-4-reformas-borbonicas.png"
+        portada: "recursos/portadas/tema-4-reformas-borbonicas.png",
       },
       {
         numero: 5,
         titulo: "La conspiración de Querétaro",
-        portada: "recursos/portadas/tema-5-conspiracion-queretaro.png"
+        portada: "recursos/portadas/tema-5-conspiracion-queretaro.png",
       }
     ],
 
@@ -60,70 +60,44 @@
       },
       {
         numero: 5,
-        titulo: "Tema 5"
+        titulo: "Liberalismo, ciudadanía y educación"
       }
     ],
 "Act.3": [
       {
         numero: 1,
         titulo: "Destino manifiesto y capitalismo",
+        portada: "recursos/portadas/05_Destino_manifiesto_y_capitalismo.jpg",
         archivo: "tema-1-reporte.docx"
       },
       {
         numero: 2,
         titulo: "Intervención armada y pérdida territorial",
+        portada: "recursos/portadas/06_Intervencion_armada_y_perdida_territorial.jpg",
         archivo: "tema-2-reporte.docx"
       },
       {
         numero: 3,
         titulo: "Conservadores vs. liberales",
+        portada: "recursos/portadas/07_Conservadores_vs_liberales.jpg",
         archivo: "tema-3-reporte.docx"
       },
       {
         numero: 4,
         titulo: "La Ley Lerdo",
+        portada: "recursos/portadas/08_La_Ley_Lerdo.jpg",
         archivo: "tema-4-reporte.docx"
       },
       {
         numero: 5,
         titulo: "Capitalismo",
+        portada: "recursos/portadas/09_Capitalismo.jpg",
         archivo: "tema-5-reporte.docx"
       },
       {
         numero: 6,
         titulo: "Liberales feministas",
-        archivo: "tema-6-reporte.docx"
-      }
-    ],
-"Act.3": [
-      {
-        numero: 1,
-        titulo: "Destino manifiesto y capitalismo",
-        archivo: "tema-1-reporte.docx"
-      },
-      {
-        numero: 2,
-        titulo: "Intervención armada y pérdida territorial",
-        archivo: "tema-2-reporte.docx"
-      },
-      {
-        numero: 3,
-        titulo: "Conservadores vs. liberales",
-        archivo: "tema-3-reporte.docx"
-      },
-      {
-        numero: 4,
-        titulo: "La Ley Lerdo",
-        archivo: "tema-4-reporte.docx"
-      },
-      {
-        numero: 5,
-        titulo: "Capitalismo",
-        archivo: "tema-5-reporte.docx"
-      },
-      {
-        numero: 6,
-        titulo: "Liberales feministas",
+        portada: "recursos/portadas/10_Liberales_feministas.jpg",
         archivo: "tema-6-reporte.docx"
       }
     ]
@@ -360,5 +334,3 @@
   );
 
 })();
-
-

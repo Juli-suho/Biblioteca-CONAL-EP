@@ -2919,38 +2919,1556 @@ body.subject-library-open {
 
 
 
-/* =========================================
-   NAVEGACIÓN POR PANTALLAS INDEPENDIENTES
-   BIBLIOTECA CONALEP
-========================================= */
+/* =====================================================
+   ACCESO DOCENTE
+   DISEÑO INSTITUCIONAL · VERDE BOSQUE · MARFIL · DORADO
+===================================================== */
 
-/* Ocultar las secciones que no están seleccionadas */
-main > section.library-page-hidden {
-    display: none !important;
+.teacher-section {
+    padding: 76px 24px 55px;
+    background:
+        radial-gradient(ellipse at top left, rgba(197,166,106,.10), transparent 36%),
+        linear-gradient(180deg, #f3eedf 0%, #fbf9f2 100%);
+    border-top: 1px solid #e5dfcf;
+    scroll-margin-top: 86px;
 }
 
-/* Mostrar las secciones de la página seleccionada */
-main > section.library-page-visible {
+.teacher-wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.teacher-eyebrow {
+    display: inline-block;
+    color: #9b824d;
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    line-height: 1.7;
+}
+
+.teacher-heading,
+.teacher-page-heading {
+    max-width: 790px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.teacher-heading h2,
+.teacher-page-heading h2 {
+    margin: 10px 0 13px;
+    color: var(--forest);
+    font: 700 clamp(29px, 4vw, 43px)/1.2 var(--serif);
+}
+
+.teacher-heading p,
+.teacher-page-heading p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #737a70;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   INICIO DE SESIÓN
+===================================================== */
+
+.teacher-login-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1040px;
+    min-height: 550px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #e0dfd2;
+    border-radius: 18px;
+    background: #fffefa;
+    box-shadow: 0 22px 65px rgba(22,49,38,.12);
+}
+
+.teacher-login-aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 550px;
+    padding: clamp(30px, 5vw, 60px);
+    overflow: hidden;
+    color: #f7f3e8;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(197,166,106,.16), transparent 30%),
+        linear-gradient(145deg, #102d25 0%, #1d4a3b 65%, #173b30 100%);
+}
+
+.teacher-login-aside::after {
+    position: absolute;
+    right: -110px;
+    bottom: -150px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(226,201,143,.17);
+    border-radius: 50%;
+    content: "";
+    box-shadow:
+        0 0 0 25px rgba(226,201,143,.035),
+        0 0 0 55px rgba(226,201,143,.025);
+    pointer-events: none;
+}
+
+.teacher-brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.teacher-login-logo {
     display: block;
+    width: 222px;
+    height: 222px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,.15));
 }
 
-/* Transición visual de los enlaces del menú */
-.main-nav .nav-link {
-    transition: color .25s ease, background .25s ease;
+.teacher-brand-name {
+    max-width: 150px;
+    color: #e2c98f;
+    font: 700 12px/1.7 var(--sans);
+    letter-spacing: .15em;
 }
 
-/* Mantener visible la navegación al consultar materias */
-body.subject-library-open {
-    overflow-y: auto !important;
+.teacher-login-message {
+    position: relative;
+    z-index: 1;
+    max-width: 410px;
+    margin: 45px 0;
 }
 
-#areas.subject-library-screen-mode {
-    position: relative !important;
-    inset: auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 100vh;
-    max-height: none !important;
-    overflow: visible !important;
-    z-index: auto !important;
+.teacher-eyebrow-light {
+    color: #e2c98f;
+}
+
+.teacher-login-message h2 {
+    margin: 16px 0 20px;
+    color: #fffefa;
+    font: 400 clamp(31px, 4vw, 44px)/1.35 var(--serif);
+}
+
+.teacher-gold-line {
+    width: 60px;
+    height: 2px;
+    margin: 23px 0;
+    background: #c5a66a;
+}
+
+.teacher-login-message p {
+    max-width: 355px;
+    color: #d7d9ca;
+    font: 400 12px/2 var(--sans);
+}
+
+.teacher-aside-bottom {
+    position: relative;
+    z-index: 1;
+    padding-top: 20px;
+    border-top: 1px solid rgba(226,201,143,.25);
+    color: #d7c69e;
+    font: 700 8px var(--sans);
+    letter-spacing: .17em;
+}
+
+.teacher-login-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(30px, 5vw, 65px);
+    background: #fffefa;
+}
+
+.teacher-login-card-heading {
+    margin-bottom: 25px;
+}
+
+.teacher-login-card h3 {
+    margin: 10px 0 8px;
+    color: var(--forest);
+    font: 700 clamp(26px, 3vw, 34px) var(--serif);
+}
+
+.teacher-login-card-heading p {
+    margin: 0;
+    color: #788078;
+    font: 400 12px/1.8 var(--sans);
+}
+
+.teacher-login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.teacher-login-form label {
+    margin: 15px 0 8px;
+    color: #263b32;
+    font: 700 11px var(--sans);
+}
+
+.teacher-login-form input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #d9ded4;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #263b32;
+    font: 400 12px var(--sans);
+    transition: .2s ease;
+}
+
+.teacher-login-form input::placeholder {
+    color: #a1a79e;
+}
+
+.teacher-login-form input:focus {
+    border-color: #c5a66a;
+    box-shadow: 0 0 0 3px rgba(197,166,106,.15);
+}
+
+.teacher-password-field {
+    position: relative;
+}
+
+.teacher-password-field input {
+    padding-right: 72px;
+}
+
+.teacher-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    padding: 7px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #9b824d;
+    font: 800 9px var(--sans);
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.teacher-primary-button,
+.teacher-secondary-button,
+.teacher-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 43px;
+    padding: 12px 17px;
+    border: 1px solid var(--forest);
+    border-radius: 6px;
+    background: var(--forest);
+    color: #fffefa;
+    font: 800 9px var(--sans);
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.teacher-primary-button:hover,
+.teacher-secondary-button:hover,
+.teacher-back-button:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--forest-deep);
+    transform: translateY(-2px);
+}
+
+.teacher-login-submit {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 25px;
+    font-size: 10px;
+}
+
+.teacher-login-submit span {
+    font-size: 16px;
+}
+
+.teacher-demo-note {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    background: #f7f4eb;
+    color: #6e7167;
+    font: 400 10px/1.6 var(--sans);
+}
+
+.teacher-demo-note strong {
+    margin-bottom: 3px;
+    color: var(--forest);
+    font-size: 10px;
+}
+
+.teacher-demo-note small {
+    margin-top: 4px;
+    color: #85877d;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.teacher-login-error {
+    margin: 13px 0 0;
+    padding: 11px 13px;
+    border-left: 3px solid #a84b42;
+    background: #f9eeeb;
+    color: #8b3d35;
+    font: 400 10px/1.6 var(--sans);
+}
+
+.teacher-login-footer {
+    margin-top: 27px;
+    padding-top: 18px;
+    border-top: 1px solid #e7e5db;
+    color: #9a9b91;
+    font: 700 8px var(--sans);
+    letter-spacing: .15em;
+    text-align: center;
+}
+
+/* =====================================================
+   ENCABEZADOS Y PANELES
+===================================================== */
+
+.teacher-dashboard {
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid #e0dfd2;
+    border-radius: 15px;
+    background: #fffefa;
+    box-shadow: 0 16px 42px rgba(22,49,38,.075);
+}
+
+.teacher-dashboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e4e4da;
+}
+
+.teacher-dashboard-top h2,
+.teacher-dashboard-top h3 {
+    margin: 7px 0;
+    color: var(--forest);
+    font: 700 clamp(22px, 3vw, 29px)/1.3 var(--serif);
+}
+
+.teacher-dashboard-top p {
+    margin: 5px 0 0;
+    color: #788078;
+    font: 400 11px/1.7 var(--sans);
+}
+
+.teacher-step-kicker {
+    display: block;
+    margin: 27px 0 8px;
+    color: #9b824d;
+    font: 800 9px var(--sans);
+    letter-spacing: .16em;
+}
+
+.teacher-step-title {
+    margin: 0 0 10px;
+    color: var(--forest);
+    font: 700 clamp(23px, 3vw, 31px)/1.3 var(--serif);
+}
+
+.teacher-step-description {
+    max-width: 780px;
+    margin: 0 0 25px;
+    color: #788078;
+    font: 400 12px/1.9 var(--sans);
+}
+
+.teacher-back-button {
+    min-height: 37px;
+    padding: 9px 13px;
+    white-space: nowrap;
+}
+
+.teacher-dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.teacher-secondary-button {
+    min-height: 37px;
+    padding: 9px 13px;
+}
+
+/* =====================================================
+   TARJETAS DE CARRERAS
+===================================================== */
+
+.teacher-career-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+    margin: 0 auto;
+}
+
+.teacher-career-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e1e1d6;
+    border-radius: 12px;
+    background: #fffefa;
+    color: var(--ink);
+    text-align: left;
+    box-shadow: 0 7px 22px rgba(22,49,38,.045);
+    transition: .25s ease;
+}
+
+.teacher-career-card:hover {
+    border-color: #c5a66a;
+    box-shadow: 0 16px 32px rgba(22,49,38,.12);
+    transform: translateY(-4px);
+}
+
+.teacher-career-image {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    background: #e9e8dc;
+}
+
+.teacher-career-image::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(9,30,23,.22));
+    content: "";
+}
+
+.teacher-career-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.teacher-career-card:hover .teacher-career-image img {
+    transform: scale(1.045);
+}
+
+.teacher-image-number {
+    position: absolute;
+    z-index: 1;
+    right: 16px;
+    bottom: 15px;
+    color: #fffefa;
+    font: 700 24px var(--serif);
+    text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.teacher-career-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 24px 25px;
+}
+
+.teacher-card-index {
+    display: block;
+    color: #9b824d;
+    font: 800 9px/1.6 var(--sans);
+    letter-spacing: .15em;
+}
+
+.teacher-career-content h3 {
+    margin: 9px 0;
+    color: var(--forest);
+    font: 400 clamp(19px, 2.2vw, 23px)/1.4 var(--serif);
+}
+
+.teacher-career-content p {
+    flex: 1;
+    margin: 0;
+    color: #788078;
+    font: 400 11px/1.9 var(--sans);
+}
+
+.teacher-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 0 0 5px;
+    border: 0;
+    border-bottom: 1px solid #c5a66a;
+    background: transparent;
+    color: var(--forest);
+    font: 800 9px var(--sans);
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.teacher-text-link:hover {
+    gap: 18px;
+    color: #9b824d;
+}
+
+/* =====================================================
+   DETALLE DE CARRERA
+===================================================== */
+
+.teacher-career-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding-top: 28px;
+}
+
+.teacher-career-detail-image {
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9e8dc;
+}
+
+.teacher-career-detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+}
+
+.teacher-career-detail-content h2 {
+    margin: 12px 0 15px;
+    color: var(--forest);
+    font: 700 clamp(26px, 3vw, 36px)/1.3 var(--serif);
+}
+
+.teacher-career-detail-content > p {
+    color: #737a70;
+    font: 400 12px/2 var(--sans);
+}
+
+.teacher-career-detail-content h3 {
+    margin: 20px 0 10px;
+    color: var(--forest);
+    font: 700 16px var(--serif);
+}
+
+.teacher-detail-separator {
+    width: 55px;
+    height: 2px;
+    margin: 21px 0;
+    background: var(--gold);
+}
+
+.teacher-detail-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* =====================================================
+   SEMESTRES
+===================================================== */
+
+.teacher-semester-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 27px;
+}
+
+.teacher-semester-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 140px;
+    padding: 23px;
+    border: 1px solid #dce3d8;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #fffefa, #f3f5ee);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.teacher-semester-card:hover {
+    border-color: var(--gold);
+    background: #f7f3e8;
+    box-shadow: 0 9px 24px rgba(24,61,50,.09);
+    transform: translateY(-3px);
+}
+
+.teacher-semester-card strong {
+    margin: 12px 0 6px;
+    color: var(--forest);
+    font: 400 19px var(--serif);
+}
+
+.teacher-semester-card small {
+    color: #788078;
+    font: 400 10px/1.6 var(--sans);
+}
+
+/* =====================================================
+   MATERIAS
+===================================================== */
+
+.teacher-subject-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.teacher-subject-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 21px;
+    border: 1px solid #e1e4da;
+    border-radius: 8px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.teacher-subject-row:hover {
+    border-color: #c5a66a;
+    background: #fffefa;
+    box-shadow: 0 5px 17px rgba(22,49,38,.055);
+}
+
+.teacher-subject-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-subject-information h3 {
+    margin: 5px 0;
+    color: var(--forest);
+    font: 400 15px/1.5 var(--serif);
+    overflow-wrap: anywhere;
+}
+
+.teacher-subject-information p {
+    margin: 5px 0 0;
+    color: #788078;
+    font: 400 10px/1.7 var(--sans);
+}
+
+.teacher-subject-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 10px 15px;
+    border: 1px solid var(--forest);
+    border-radius: 5px;
+    background: var(--forest);
+    color: white;
+    font: 800 9px var(--sans);
+    letter-spacing: .07em;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.teacher-subject-button:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--forest-deep);
+}
+
+/* =====================================================
+   FICHA Y RECURSOS
+===================================================== */
+
+.teacher-content-panel {
+    margin-top: 23px;
+    padding: 25px;
+    border: 1px solid #e0e3d9;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.teacher-content-panel h3,
+.teacher-content-panel h4 {
+    margin: 9px 0 13px;
+    color: var(--forest);
+    font: 700 20px/1.5 var(--serif);
+}
+
+.teacher-content-panel p {
+    color: #657168;
+    font: 400 11px/1.9 var(--sans);
+}
+
+.teacher-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.teacher-information-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid #e4e5db;
+    border-radius: 7px;
+    background: #fbfaf5;
+}
+
+.teacher-information-grid span {
+    color: #9b824d;
+    font: 800 8px var(--sans);
+    letter-spacing: .13em;
+}
+
+.teacher-information-grid strong {
+    color: var(--forest);
+    font: 400 12px/1.6 var(--serif);
+    overflow-wrap: anywhere;
+}
+
+.teacher-document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.teacher-document-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    border: 1px solid #dce3d8;
+    border-radius: 9px;
+    background: #fbfaf5;
+}
+
+.teacher-document-card > span {
+    color: #9b824d;
+    font: 800 9px/1.6 var(--sans);
+    letter-spacing: .12em;
+}
+
+.teacher-document-card h3 {
+    margin: 12px 0 8px;
+    color: var(--forest);
+    font: 400 20px var(--serif);
+}
+
+.teacher-document-card p {
+    flex: 1;
+    margin: 0 0 20px;
+    color: #788078;
+    font: 400 11px/1.8 var(--sans);
+}
+
+.teacher-document-card .teacher-primary-button {
+    width: 100%;
+}
+
+/* =====================================================
+   AVISOS Y ESTADOS
+===================================================== */
+
+.teacher-notice {
+    margin: 20px 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--gold);
+    background: #f7f4eb;
+    color: #6e7167;
+    font: 400 10px/1.8 var(--sans);
+}
+
+.teacher-status-pending {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 10px;
+    border-radius: 4px;
+    background: #f1eee4;
+    color: #786842;
+    font: 800 8px var(--sans);
+    letter-spacing: .08em;
+}
+
+.teacher-empty {
+    padding: 30px;
+    border: 1px dashed #cbd4c8;
+    border-radius: 8px;
+    color: #788078;
+    text-align: center;
+    font: 400 12px/1.8 var(--sans);
+}
+
+.teacher-page-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 19px;
+    border-top: 1px solid #deded2;
+    color: #8a8c81;
+    font: 800 8px var(--sans);
+    letter-spacing: .13em;
+}
+
+.teacher-logout-link {
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font: 800 8px var(--sans);
+    letter-spacing: .1em;
+    cursor: pointer;
+}
+
+.teacher-footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #deded2;
+    color: #8a8c81;
+    font: 800 8px var(--sans);
+    letter-spacing: .15em;
+    text-align: center;
+}
+
+.teacher-footer span {
+    padding: 0 6px;
+    color: var(--gold);
+}
+
+.teacher-app button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 850px) {
+    .teacher-login-layout {
+        grid-template-columns: 1fr;
+        max-width: 590px;
+    }
+
+    .teacher-login-aside {
+        min-height: 350px;
+    }
+
+    .teacher-login-message {
+        margin: 35px 0;
+    }
+
+    .teacher-career-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-career-detail-image,
+    .teacher-career-detail-image img {
+        min-height: 260px;
+        max-height: 330px;
+    }
+}
+
+@media (max-width: 650px) {
+    .teacher-section {
+        padding: 48px 16px 40px;
+    }
+
+    .teacher-career-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .teacher-semester-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .teacher-dashboard-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .teacher-dashboard {
+        padding: 21px;
+    }
+
+    .teacher-subject-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .teacher-subject-button {
+        width: 100%;
+    }
+
+    .teacher-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-document-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-page-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 430px) {
+    .teacher-login-aside {
+        min-height: 310px;
+        padding: 26px;
+    }
+
+    .teacher-login-logo {
+        width: 82px;
+        height: 82px;
+    }
+
+    .teacher-login-card {
+        padding: 26px 21px;
+    }
+
+    .teacher-semester-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-career-image {
+        height: 190px;
+    }
+
+    .teacher-document-card {
+        padding: 19px;
+    }
+}
+
+
+
+/* ==========================================
+   AJUSTES FINALES · ACCESO DOCENTE
+   VERDE BOSQUE · MARFIL · PLATEADO · DORADO
+   ========================================== */
+
+.teacher-section {
+    --teacher-green: #123c2d;
+    --teacher-green-dark: #09291f;
+    --teacher-green-soft: #285744;
+    --teacher-ivory: #f3eedf;
+    --teacher-ivory-light: #faf7ed;
+    --teacher-silver: #d5d9d6;
+    --teacher-silver-light: #e9ece9;
+    --teacher-gold: #c6a45c;
+    --teacher-gold-light: #e5d19b;
+}
+
+/* LOGOTIPO MÁS GRANDE */
+.teacher-login-logo {
+    width: 238px;
+    height: 238px;
+    object-fit: contain;
+}
+
+/* NOMBRE DE LA BIBLIOTECA MÁS VISIBLE */
+.teacher-brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* PANELES PRINCIPALES */
+.teacher-content-panel {
+    background: linear-gradient(
+        145deg,
+        var(--teacher-ivory-light),
+        var(--teacher-ivory)
+    );
+    border: 1px solid var(--teacher-silver);
+}
+
+/* TARJETAS DE CARRERAS */
+.teacher-career-card {
+    background: linear-gradient(
+        145deg,
+        var(--teacher-ivory-light),
+        var(--teacher-silver-light)
+    );
+    border: 1px solid var(--teacher-gold);
+}
+
+.teacher-career-card:hover {
+    border-color: var(--teacher-gold);
+    box-shadow: 0 12px 28px rgba(9, 41, 31, 0.18);
+}
+
+/* SEMESTRES: MÁS VERDE Y MENOS BLANCO */
+.teacher-semester-card {
+    background: linear-gradient(
+        145deg,
+        var(--teacher-green),
+        var(--teacher-green-dark)
+    );
+    color: var(--teacher-ivory);
+    border: 1px solid var(--teacher-gold);
+}
+
+.teacher-semester-card:hover {
+    background: linear-gradient(
+        145deg,
+        var(--teacher-green-soft),
+        var(--teacher-green)
+    );
+    border-color: var(--teacher-gold-light);
+}
+
+/* LISTA DE MATERIAS */
+.teacher-subject-row {
+    background: linear-gradient(
+        110deg,
+        var(--teacher-ivory-light),
+        var(--teacher-silver-light)
+    );
+    border: 1px solid var(--teacher-silver);
+    border-left: 4px solid var(--teacher-gold);
+}
+
+/* DOCUMENTOS Y RECURSOS */
+.teacher-document-card {
+    background: var(--teacher-ivory);
+    border: 1px solid var(--teacher-silver);
+}
+
+.teacher-document-card:hover {
+    border-color: var(--teacher-gold);
+}
+
+/* PANELES DE INFORMACIÓN */
+.teacher-information-grid {
+    background: var(--teacher-ivory);
+    border: 1px solid var(--teacher-silver);
+}
+
+/* BOTONES PRINCIPALES */
+.teacher-primary-button {
+    background: linear-gradient(
+        135deg,
+        var(--teacher-green),
+        var(--teacher-green-dark)
+    );
+    color: var(--teacher-ivory);
+    border: 1px solid var(--teacher-gold);
+}
+
+.teacher-primary-button:hover {
+    background: var(--teacher-green-soft);
+    border-color: var(--teacher-gold-light);
+}
+
+/* BOTONES SECUNDARIOS */
+.teacher-secondary-button {
+    background: var(--teacher-ivory);
+    color: var(--teacher-green-dark);
+    border: 1px solid var(--teacher-silver);
+}
+
+.teacher-secondary-button:hover {
+    background: var(--teacher-silver-light);
+    border-color: var(--teacher-gold);
+}
+
+/* DETALLES DORADOS */
+.teacher-heading {
+    color: var(--teacher-green-dark);
+}
+
+.teacher-footer {
+    border-top: 1px solid var(--teacher-gold);
+}
+
+/* RESPONSIVE: LOGOTIPO */
+@media (max-width: 600px) {
+    .teacher-login-logo {
+        width: 112px;
+        height: 112px;
+    }
+
+    .teacher-brand-name {
+        font-size: 14px;
+    }
+}
+
+
+
+/* =========================================================
+   BIBLIOTECA CONALEP
+   TARJETAS DE SEMESTRES
+   CONTORNOS DORADOS · INTERIOR OSCURO
+========================================================= */
+
+.teacher-semester-card {
+    background: transparent !important;
+    background-color: transparent !important;
+
+    border: 1px solid #c9a45c !important;
+    border-radius: 15px;
+
+    box-shadow: none !important;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Textos de las tarjetas */
+
+.teacher-semester-card .teacher-card-index {
+    color: #c9a45c !important;
+}
+
+.teacher-semester-card strong {
+    color: #31302e !important;
+}
+
+.teacher-semester-card small {
+    color: #1a1919 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+.teacher-semester-card:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+
+    border-color: #f0d18b !important;
+
+    box-shadow:
+        0 0 0 1px rgba(201, 164, 92, 0.25),
+        0 8px 22px rgba(0, 0, 0, 0.18) !important;
+
+    transform: translateY(-4px);
+}
+
+/* Mantener el fondo sin relleno al seleccionar */
+
+.teacher-semester-card:focus,
+.teacher-semester-card:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: #f0d18b !important;
+    outline: none;
+}
+
+
+
+/* BIENVENIDA PERSONALIZADA · MARFIL Y DORADO */
+
+.teacher-welcome-panel {
+    padding: 30px;
+
+    border: 1px solid #c6a45c;
+    border-left: 5px solid hsl(150, 91%, 13%);
+    border-radius: 15px;
+
+    background: #faf7ed !important;
+
+    color: #123c2d;
+    box-shadow: 0 8px 22px rgba(9, 41, 31, 0.06);
+}
+
+.teacher-welcome-panel h3 {
+    margin: 12px 0 5px;
+    color: #123c2d !important;
+    font-size: 25px;
+}
+
+.teacher-welcome-panel > strong {
+    display: block;
+    color: #1f1e1e !important;
+    font-size: 19px;
+    letter-spacing: 0.4px;
+}
+
+.teacher-welcome-panel p {
+    margin: 14px 0 0;
+    color: #62665f !important;
+    line-height: 1.7;
+}
+/* FORMULARIO PRINCIPAL */
+
+.teacher-upload-panel {
+    padding: 30px;
+    border: 1px solid #c6a45c;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #faf7ed,
+        #f3eedf
+    );
+
+    box-shadow: 0 10px 25px rgba(9, 41, 31, 0.07);
+}
+
+.teacher-upload-heading {
+    margin-bottom: 24px;
+}
+
+.teacher-upload-heading h3 {
+    margin: 9px 0;
+    color: #123c2d;
+    font-size: 23px;
+}
+
+.teacher-upload-heading p {
+    color: #64665f;
+    line-height: 1.6;
+}
+
+/* DISTRIBUCIÓN DE CAMPOS */
+
+.teacher-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.teacher-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.teacher-form-full {
+    grid-column: 1 / -1;
+}
+
+.teacher-form-group label {
+    color: #123c2d;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* CAMPOS DE TEXTO */
+
+.teacher-material-form input:not([type="file"]),
+.teacher-material-form select,
+.teacher-material-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+
+    border: 1px solid #d5d9d6;
+    border-radius: 9px;
+
+    background: #fffdf7;
+    color: #123c2d;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.teacher-material-form textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.teacher-material-form input:focus,
+.teacher-material-form select:focus,
+.teacher-material-form textarea:focus {
+    border-color: #c6a45c;
+
+    box-shadow:
+        0 0 0 3px rgba(198, 164, 92, 0.15);
+}
+
+.teacher-material-form input::placeholder,
+.teacher-material-form textarea::placeholder {
+    color: #96988f;
+}
+
+/* ÁREA PARA SELECCIONAR ARCHIVOS */
+
+.teacher-file-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding: 28px 20px;
+
+    border: 1px dashed #c6a45c;
+    border-radius: 12px;
+
+    background: #f7f2e5;
+    text-align: center;
+}
+
+.teacher-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #123c2d;
+    color: #e5d19b;
+
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.teacher-file-upload strong {
+    color: #123c2d;
+}
+
+.teacher-file-upload small {
+    color: #73766e;
+}
+
+.teacher-file-upload input[type="file"] {
+    width: 100%;
+    max-width: 340px;
+    margin-top: 8px;
+    color: #4c514a;
+    font-size: 12px;
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.teacher-upload-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.teacher-upload-actions button {
+    min-height: 45px;
+}
+
+/* AVISO DE DEMOSTRACIÓN */
+
+.teacher-demo-disclaimer {
+    margin-top: 25px;
+    padding: 16px 18px;
+
+    border-left: 3px solid #c6a45c;
+    border-radius: 7px;
+
+    background: #e9ece9;
+}
+
+.teacher-demo-disclaimer strong {
+    color: #123c2d;
+    font-size: 13px;
+}
+
+.teacher-demo-disclaimer p {
+    margin: 7px 0 0;
+    color: #62665f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* MATERIALES REGISTRADOS */
+
+.teacher-published-section {
+    padding: 25px 0;
+}
+
+.teacher-published-list {
+    display: grid;
+    gap: 15px;
+}
+
+.teacher-published-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px;
+
+    border: 1px solid #c6a45c;
+    border-radius: 13px;
+
+    background: #faf7ed;
+}
+
+.teacher-published-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 10px;
+
+    background: #123c2d;
+    color: #e5d19b;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.teacher-published-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-published-information h4 {
+    margin: 6px 0;
+    color: #123c2d;
+    font-size: 17px;
+}
+
+.teacher-published-information p {
+    margin: 5px 0;
+    color: #62665f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.teacher-published-information small {
+    display: block;
+    margin-top: 6px;
+    color: #77796f;
+    overflow-wrap: anywhere;
+}
+
+.teacher-status-demo {
+    align-self: flex-start;
+    padding: 7px 10px;
+
+    border: 1px solid #c6a45c;
+    border-radius: 20px;
+
+    color: #84682e;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ESTADO SIN MATERIALES */
+
+.teacher-empty-materials {
+    padding: 35px 20px;
+
+    border: 1px dashed #c6a45c;
+    border-radius: 13px;
+
+    background: #faf7ed;
+    text-align: center;
+}
+
+.teacher-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: #123c2d;
+    color: #e5d19b;
+
+    font-size: 27px;
+}
+
+.teacher-empty-materials h4 {
+    margin: 14px 0 8px;
+    color: #123c2d;
+}
+
+.teacher-empty-materials p {
+    color: #73766e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 650px) {
+
+    .teacher-welcome-panel,
+    .teacher-upload-panel {
+        padding: 20px;
+    }
+
+    .teacher-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-form-full {
+        grid-column: auto;
+    }
+
+    .teacher-upload-actions {
+        flex-direction: column;
+    }
+
+    .teacher-upload-actions button {
+        width: 100%;
+    }
+
+    .teacher-published-card {
+        flex-wrap: wrap;
+    }
+
+    .teacher-status-demo {
+        margin-left: 73px;
+    }
+
 }

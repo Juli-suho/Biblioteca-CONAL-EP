@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | Biblioteca CONALEP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f4ef, #e8e6df, #fbfaf7);
+            color: #383838;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            background: #fffefa;
+            border: 1px solid #d8c79e;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(70, 62, 43, 0.13);
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado h1 {
+            color: #063f27;
+            font-size: 27px;
+            letter-spacing: 2px;
+        }
+
+        .encabezado p {
+            color: #77736b;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .pestanas {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 27px;
+        }
+
+        .pestanas button {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #d8d3c7;
+            border-radius: 8px;
+            background: #f5f4ef;
+            color: #68645c;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pestanas button:hover {
+            border-color: #b99b5b;
+        }
+
+        .pestanas button.activo {
+            background: #035729;
+            border-color: #b99b5b;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .campo {
+            margin-bottom: 19px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d7543;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d7d5ce;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #383838;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            border-color: #b99b5b;
+            box-shadow: 0 0 0 3px rgba(185, 155, 91, 0.12);
+        }
+
+        .principal {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: 1px solid #02240c;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ad904f, #d2b879);
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .principal:hover {
+            background: linear-gradient(90deg, #96783e, #b99b5b);
+            transform: translateY(-1px);
+        }
+
+        .principal:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .enlace {
+            display: block;
+            text-align: center;
+            margin-top: 19px;
+            color: #a88949;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .enlace:hover {
+            color: #80652f;
+        }
+
+        .mensaje {
+            margin-top: 17px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #77736b;
+        }
+
+        .oculto {
+            display: none;
+        }
+
+        .regreso {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #8b826f;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .regreso:hover {
+            color: #a88949;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: 28px 22px;
+            }
+
+            .encabezado h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+            <h1>BIBLIOTECA CONALEP</h1>
+            <p>El conocimiento está al alcance de todos</p>
+        </header>
+
+        <div class="pestanas">
+
+            <button type="button" id="btnLogin" class="activo">
+                Iniciar sesión
+            </button>
+
+            <button type="button" id="btnRegistro">
+                Registrarse
+            </button>
+
+        </div>
+
+        <!-- INICIO DE SESIÓN -->
+        <form id="formLogin">
+
+            <div class="campo">
+                <label for="correoLogin">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correoLogin"
+                    placeholder="Ingresa tu correo electrónico"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="passwordLogin">Contraseña</label>
+                <input
+                    type="password"
+                    id="passwordLogin"
+                    placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button class="principal" id="btnIngresar" type="submit">
+                Ingresar a la biblioteca
+            </button>
+
+            <span class="enlace" id="recuperar">
+                ¿Olvidaste tu contraseña?
+            </span>
+
+        </form>
+
+        <!-- REGISTRO -->
+        <form id="formRegistro" class="oculto">
+
+            <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ingresa tu nombre completo"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="correoRegistro">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correoRegistro"
+                    placeholder="Ingresa tu correo electrónico"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="passwordRegistro">Contraseña</label>
+                <input
+                    type="password"
+                    id="passwordRegistro"
+                    placeholder="Crea una contraseña"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="tipoUsuario">Tipo de usuario</label>
+                <select id="tipoUsuario" required>
+
+                    <option value="">Selecciona una opción</option>
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+
+                </select>
+            </div>
+
+            <button class="principal" id="btnCrearCuenta" type="submit">
+                Crear cuenta
+            </button>
+
+            <p class="mensaje">
+                Los registros de docentes requieren autorización administrativa.
+            </p>
+
+        </form>
+
+        <p id="mensaje" class="mensaje" aria-live="polite"></p>
+
+        <a href="index.html" class="regreso">
+            ← Volver a la biblioteca
+        </a>
+
+    </main>
+
+    <!-- CONEXIÓN CON FIREBASE -->
+    <script type="module">
+
+        import {
+            registrarUsuario,
+            iniciarSesion,
+            recuperarPassword
+        } from "./js/firebase/auth.js";
+
+        const btnLogin = document.getElementById("btnLogin");
+        const btnRegistro = document.getElementById("btnRegistro");
+
+        const formLogin = document.getElementById("formLogin");
+        const formRegistro = document.getElementById("formRegistro");
+
+        const mensaje = document.getElementById("mensaje");
+
+        const btnIngresar = document.getElementById("btnIngresar");
+        const btnCrearCuenta = document.getElementById("btnCrearCuenta");
+
+        // MOSTRAR MENSAJES
+        function mostrarMensaje(texto, error = false) {
+            mensaje.textContent = texto;
+            mensaje.style.color = error ? "#b33a3a" : "#64804b";
+        }
+
+        // BLOQUEAR BOTÓN MIENTRAS SE PROCESA
+        function bloquearBoton(boton, bloquear, textoOriginal, textoTemporal) {
+            boton.disabled = bloquear;
+            boton.textContent = bloquear ? textoTemporal : textoOriginal;
+        }
+
+        // MOSTRAR INICIO DE SESIÓN
+        btnLogin.addEventListener("click", () => {
+
+            formLogin.classList.remove("oculto");
+            formRegistro.classList.add("oculto");
+
+            btnLogin.classList.add("activo");
+            btnRegistro.classList.remove("activo");
+
+            mostrarMensaje("");
+
+        });
+
+        // MOSTRAR REGISTRO
+        btnRegistro.addEventListener("click", () => {
+
+            formRegistro.classList.remove("oculto");
+            formLogin.classList.add("oculto");
+
+            btnRegistro.classList.add("activo");
+            btnLogin.classList.remove("activo");
+
+            mostrarMensaje("");
+
+        });
+
+        // REGISTRAR USUARIO
+        formRegistro.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault();
+
+            const nombre = document.getElementById("nombre").value;
+            const correo = document.getElementById("correoRegistro").value;
+            const password = document.getElementById("passwordRegistro").value;
+            const tipo = document.getElementById("tipoUsuario").value;
+
+            bloquearBoton(
+                btnCrearCuenta,
+                true,
+                "Crear cuenta",
+                "Creando cuenta..."
+            );
+
+            try {
+
+                mostrarMensaje("Estamos creando tu cuenta...");
+
+                await registrarUsuario(nombre, correo, password, tipo);
+
+                formRegistro.reset();
+
+                mostrarMensaje(
+                    "¡Cuenta creada correctamente! Revisa tu correo electrónico y verifica tu cuenta antes de iniciar sesión."
+                );
+
+            } catch (error) {
+
+                console.error("Error al registrar:", error);
+
+                let texto = "No se pudo crear la cuenta. Inténtalo nuevamente.";
+
+                if (error.code === "auth/email-already-in-use") {
+                    texto = "Este correo electrónico ya está registrado.";
+                } else if (error.code === "auth/invalid-email") {
+                    texto = "El correo electrónico no es válido.";
+                } else if (error.code === "auth/weak-password") {
+                    texto = "La contraseña debe tener al menos 6 caracteres.";
+                } else if (error.code === "permission-denied") {
+                    texto = "Firebase no permitió guardar el perfil. Revisa las reglas de Firestore.";
+                } else if (error.message) {
+                    texto = error.message;
+                }
+
+                mostrarMensaje(texto, true);
+
+            } finally {
+
+                bloquearBoton(
+                    btnCrearCuenta,
+                    false,
+                    "Crear cuenta",
+                    "Creando cuenta..."
+                );
+
+            }
+
+        });
+
+        // INICIAR SESIÓN
+        formLogin.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault();
+
+            const correo = document.getElementById("correoLogin").value;
+            const password = document.getElementById("passwordLogin").value;
+
+            bloquearBoton(
+                btnIngresar,
+                true,
+                "Ingresar a la biblioteca",
+                "Verificando..."
+            );
+
+            try {
+
+                mostrarMensaje("Verificando tus datos...");
+
+                const resultado = await iniciarSesion(correo, password);
+
+                mostrarMensaje("¡Bienvenido! Accediendo a la biblioteca...");
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+
+                console.error("Error al iniciar sesión:", error);
+
+                let texto = "No se pudo iniciar sesión.";
+
+                if (error.code === "auth/invalid-credential") {
+                    texto = "El correo o la contraseña son incorrectos.";
+                } else if (error.code === "auth/user-not-found") {
+                    texto = "No existe una cuenta con ese correo.";
+                } else if (error.code === "auth/wrong-password") {
+                    texto = "La contraseña es incorrecta.";
+                } else if (error.message) {
+                    texto = error.message;
+                }
+
+                mostrarMensaje(texto, true);
+
+            } finally {
+
+                bloquearBoton(
+                    btnIngresar,
+                    false,
+                    "Ingresar a la biblioteca",
+                    "Verificando..."
+                );
+
+            }
+
+        });
+
+        // RECUPERAR CONTRASEÑA
+        document.getElementById("recuperar").addEventListener("click", async () => {
+
+            const correo = document.getElementById("correoLogin").value.trim();
+
+            if (!correo) {
+                mostrarMensaje(
+                    "Primero escribe tu correo electrónico.",
+                    true
+                );
+                return;
+            }
+
+            try {
+
+                mostrarMensaje("Enviando instrucciones de recuperación...");
+
+                await recuperarPassword(correo);
+
+                mostrarMensaje(
+                    "Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña."
+                );
+
+            } catch (error) {
+
+                console.error("Error al recuperar contraseña:", error);
+
+                mostrarMensaje(
+                    "No se pudo enviar el correo de recuperación. Verifica el correo e inténtalo de nuevo.",
+                    true
+                );
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

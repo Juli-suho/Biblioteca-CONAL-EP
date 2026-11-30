@@ -2,7 +2,7 @@
 /* =========================================
    BIBLIOTECA CONALEP
    CATALOGO UNIFICADO DE QUINTO SEMESTRE
-   PORTADAS DE MATERIAS Y VOLUMENES
+   IMAGENES PERSONALIZADAS POR MATERIA Y VOLUMEN
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", iniciarBibliotecaMaterias);
@@ -27,7 +27,7 @@ function iniciarBibliotecaMaterias() {
   let currentSubject = null;
 
   // =========================================
-  // NORMALIZAR NOMBRES
+  // NORMALIZAR NOMBRES DE ASIGNATURAS
   // =========================================
 
   function normalizar(nombre) {
@@ -41,6 +41,7 @@ function iniciarBibliotecaMaterias() {
 
   // =========================================
   // PORTADAS DE LAS ASIGNATURAS
+  // RUTA: recursos/portadas/
   // =========================================
 
   const imagenesMaterias = {
@@ -109,8 +110,11 @@ function iniciarBibliotecaMaterias() {
       "recursos/portadas/20-mantenimiento-correctivo.jpg"
   };
 
-  const imagenPredeterminada =
-    "recursos/portadas/lectura.jpg";
+  const imagenPredeterminada = "recursos/portadas/lectura.jpg";
+
+  // =========================================
+  // OBTENER PORTADA DE UNA MATERIA
+  // =========================================
 
   function obtenerImagenMateria(nombre) {
     const clave = normalizar(nombre);
@@ -118,35 +122,34 @@ function iniciarBibliotecaMaterias() {
   }
 
   // =========================================
-  // PORTADAS PERSONALIZADAS DE VOLUMENES
-  // CONCIENCIA HISTORICA II
+  // IMAGENES PERSONALIZADAS DE HISTORIA
+  // RUTA: recursos/portadas/volumenes/
   // =========================================
 
-  const portadasConcienciaHistorica = {
-
+  const imagenesVolumenHistoria = {
     1: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-1.jpg",
-
     2: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-2.jpg",
-
     3: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-3.jpg",
     4: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-4.jpg",
-
     5: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-5.jpg",
-
     6: "recursos/portadas/volumenes/conciencia-historica-ii-siglo-xix-y-xx-volumen-6.jpg"
-
   };
 
-  function obtenerPortadaVolumen(nombre, numero) {
+  // =========================================
+  // OBTENER IMAGEN CORRECTA DE CADA VOLUMEN
+  // Historia usa sus seis portadas propias.
+  // Las demás materias conservan su portada.
+  // =========================================
 
-    if (
-      normalizar(nombre) ===
-      "conciencia historica ii siglo xix y xx"
-    ) {
-      return portadasConcienciaHistorica[numero] || null;
+  function obtenerImagenVolumen(nombre, numero) {
+
+    const clave = normalizar(nombre);
+
+    if (clave === "conciencia historica ii siglo xix y xx") {
+      return imagenesVolumenHistoria[numero] || obtenerImagenMateria(nombre);
     }
 
-    return null;
+    return obtenerImagenMateria(nombre);
   }
 
   // =========================================
@@ -301,7 +304,6 @@ function iniciarBibliotecaMaterias() {
     }
 
     document.body.classList.add("subject-library-open");
-
     subjectGrid.hidden = true;
 
     if (count) count.hidden = true;
@@ -340,103 +342,7 @@ function iniciarBibliotecaMaterias() {
       .join(" · ");
 
     // =========================================
-    // GENERAR LAS TARJETAS DE LOS VOLUMENES
-    // =========================================
-
-    const tarjetasVolumenes = [1, 2, 3, 4, 5, 6]
-      .map(number => {
-
-        const portada = obtenerPortadaVolumen(
-          currentSubject.subject,
-          number
-        );
-
-        const tienePortada = Boolean(portada);
-
-        return `
-          <button
-            type="button"
-            class="subject-volume-card ${tienePortada ? "has-custom-cover" : ""}"
-            data-volume="${number}"
-            style="
-              ${tienePortada
-                ? "display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:13px;overflow:hidden;background:#fffefa;border:1px solid #dce5d9;border-radius:13px;min-width:0;transition:transform .25s ease,box-shadow .25s ease;"
-                : ""}
-            "
-          >
-
-            ${tienePortada ? `
-              <img
-                src="${portada}"
-                alt="Portada del volumen ${number} de ${currentSubject.subject}"
-                loading="lazy"
-                style="
-                  display:block;
-                  width:100%;
-                  aspect-ratio:4/5;
-                  max-height:240px;
-                  object-fit:cover;
-                  object-position:center;
-                  border-radius:9px;
-                  background:#edf0e7;
-                "
-                onerror="this.style.display='none'"
-              >
-            ` : ""}
-
-            <span
-              class="subject-volume-number"
-              ${tienePortada ? `
-                style="
-                  align-self:center;
-                  min-width:43px;
-                  padding:6px 15px;
-                  border-radius:30px;
-                  background:#183d32;
-                  color:#fffefa;
-                  text-align:center;
-                "
-              ` : ""}
-            >
-              ${number}
-            </span>
-
-            <strong
-              ${tienePortada ? `
-                style="
-                  display:block;
-                  text-align:center;
-                  color:#183d32;
-                  font-family:var(--serif);
-                  font-size:13px;
-                  line-height:1.5;
-                "
-              ` : ""}
-            >
-              ${currentSubject.subject} ${number}
-            </strong>
-
-            <small
-              ${tienePortada ? `
-                style="
-                  display:block;
-                  text-align:center;
-                  color:#8a754d;
-                  font-size:10px;
-                  font-weight:700;
-                "
-              ` : ""}
-            >
-              Consultar contenido
-            </small>
-
-          </button>
-        `;
-
-      }).join("");
-
-    // =========================================
-    // MOSTRAR VISTA DE LA ASIGNATURA
+    // GENERAR LOS SEIS VOLUMENES
     // =========================================
 
     volumeArea.innerHTML = `
@@ -484,7 +390,51 @@ function iniciarBibliotecaMaterias() {
 
       <div class="subject-volume-grid">
 
-        ${tarjetasVolumenes}
+        ${[1, 2, 3, 4, 5, 6].map(number => {
+
+          const imagenVolumen = obtenerImagenVolumen(
+            currentSubject.subject,
+            number
+          );
+
+          const imagenRespaldo = obtenerImagenMateria(
+            currentSubject.subject
+          );
+
+          return `
+
+            <button
+              type="button"
+              class="subject-volume-card"
+              data-volume="${number}"
+              aria-label="Consultar volumen ${number} de ${currentSubject.subject}">
+
+              <div class="subject-volume-cover">
+
+                <img
+                  class="subject-volume-image"
+                  src="${imagenVolumen}"
+                  alt="Portada del volumen ${number} de ${currentSubject.subject}"
+                  loading="lazy"
+                  style="width:100%;height:160px;object-fit:cover;display:block;"
+                  onerror="this.onerror=null;this.src='${imagenRespaldo}'"
+                >
+
+              </div>
+
+              <span class="subject-volume-number">
+                ${number}
+              </span>
+
+              <strong>${currentSubject.subject} ${number}</strong>
+
+              <small>Consultar contenido</small>
+
+            </button>
+
+          `;
+
+        }).join("")}
 
       </div>
 
@@ -594,7 +544,7 @@ function iniciarBibliotecaMaterias() {
       academicSupportContent?.[source.careerId]?.[5]?.[source.index];
 
     // =========================================
-    // CONTENIDO ACADEMICO DEL VOLUMEN 1
+    // MOSTRAR CONTENIDO ACADEMICO EXISTENTE
     // =========================================
 
     if (

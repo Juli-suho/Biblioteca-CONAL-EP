@@ -1,4 +1,4 @@
-﻿
+
 /* =========================================
    BIBLIOTECA CONALEP
    ÁREAS DEL CONOCIMIENTO
@@ -1382,5 +1382,3 @@ const initialCareer = initialParams.get("carrera");
 if (initialCareer && areasCareers[initialCareer]) {
   showCareer(initialCareer, false);
 }
-
-
